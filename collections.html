@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niora Fragrance - Collections</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@300;400;600&display=swap');
+        
+        :root {
+            --text-primary: #e0e0e0;
+            --text-secondary: #999;
+            --background-dark: #000;
+            --border-color: #222;
+            --ease-out-cubic: cubic-bezier(0.215, 0.610, 0.355, 1.000);
+            --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--background-dark);
+            color: var(--text-primary);
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            overflow-y: auto; /* Allow vertical scrolling */
+        }
+
+        .collections-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 100px 50px 50px 50px; /* Adjusted padding-top for header */
+        }
+
+        .hero-collection {
+            text-align: center;
+            margin-bottom: 80px;
+            padding: 50px 0;
+        }
+
+        .hero-collection h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(3rem, 8vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(255,255,255,0.1);
+        }
+
+        .hero-collection p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .collection-section {
+            margin-bottom: 120px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1.2s var(--ease-out-quint), transform 1.2s var(--ease-out-quint);
+        }
+        .collection-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Staggered text and image reveal */
+        .collection-section.is-visible .text-content {
+            transition-delay: 0.2s;
+        }
+        .collection-section.is-visible .image-area {
+            transition-delay: 0.4s;
+        }
+
+        .collection-section:nth-child(even) {
+            direction: rtl; /* For alternating image/text layout */
+        }
+        .collection-section:nth-child(even) .text-content {
+            padding-right: 0;
+            padding-left: 40px;
+        }
+        .collection-section:nth-child(even) .image-area {
+            padding-left: 0;
+            padding-right: 40px;
+        }
+
+        .text-content {
+            padding: 0 40px 0 0;
+            text-align: left;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s var(--ease-out-cubic), transform 0.8s var(--ease-out-cubic);
+        }
+        .collection-section.is-visible .text-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .text-content h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 20px;
+        }
+
+        .text-content p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .btn-explore {
+            display: inline-block;
+            padding: 12px 30px;
+            border: 1px solid var(--text-secondary);
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-explore:hover {
+            background-color: #fff;
+            color: #000;
+            border-color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255,255,255,0.2);
+        }
+
+        .image-area {
+            position: relative;
+            padding: 0 0 0 40px;
+            perspective: 1000px; /* Enable 3D space */
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s var(--ease-out-cubic), transform 0.8s var(--ease-out-cubic);
+        }
+        .collection-section.is-visible .image-area {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .image-reveal {
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease-out;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .image-area img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Responsive */
+        @media (max-width: 900px) {
+            .collections-wrapper {
+                padding: 80px 30px 30px 30px;
+            }
+            .collection-section {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .collection-section:nth-child(even) {
+                direction: ltr; /* Reset direction for mobile */
+            }
+            .text-content, .collection-section:nth-child(even) .text-content {
+                padding: 0;
+                text-align: center;
+            }
+            .image-area, .collection-section:nth-child(even) .image-area {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="collections-wrapper">
+        <section class="hero-collection">
+            <h1>Our Signature Collections</h1>
+            <p>Discover the artistry of Niora Fragrance through our meticulously crafted collections, each telling a unique story of luxury and allure.</p>
+        </section>
+
+        <section class="collection-section">
+            <div class="text-content">
+                <h2>The Nocturne Collection</h2>
+                <p>Embrace the mystery of the night with scents that capture the essence of twilight blossoms, deep woods, and shimmering moonlight. Perfect for evening wear and special occasions.</p>
+                <a href="shop.html?collection=nocturne" class="btn-explore">View Nocturne</a>
+            </div>
+            <div class="image-area">
+                <div class="image-reveal">
+                    <img src="assets/image1.png" alt="Nocturne Collection Perfume Bottle">
+                </div>
+            </div>
+        </section>
+
+        <section class="collection-section">
+            <div class="text-content">
+                <h2>Solar Flare Collection</h2>
+                <p>Radiant and invigorating, these fragrances embody the warmth of the sun and the freshness of a summer breeze. A vibrant selection for those who shine brightly.</p>
+                <a href="shop.html?collection=solar" class="btn-explore">View Solar</a>
+            </div>
+            <div class="image-area">
+                <div class="image-reveal">
+                    <img src="assets/image5.png" alt="Solar Flare Collection Perfume Bottle">
+                </div>
+            </div>
+        </section>
+
+        <section class="collection-section">
+            <div class="text-content">
+                <h2>Aqua Marine Collection</h2>
+                <p>Dive into a world of refreshing aquatic notes, crisp sea air, and subtle floral undertones. Inspired by the boundless beauty of the ocean.</p>
+                <a href="shop.html?collection=aqua" class="btn-explore">View Aqua</a>
+            </div>
+            <div class="image-area">
+                <div class="image-reveal">
+                    <img src="assets/image2.png" alt="Aqua Marine Collection Perfume Bottle">
+                </div>
+            </div>
+        </section>
+
+        <!-- More collections can be added here -->
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, {
+                threshold: 0.2 // Trigger when 20% of the element is visible
+            });
+
+            document.querySelectorAll('.collection-section').forEach(section => {
+                observer.observe(section);
+            });
+
+            // --- 3D Hover Effect for images ---
+            document.querySelectorAll('.image-area').forEach(imageArea => {
+                const imageReveal = imageArea.querySelector('.image-reveal');
+                imageArea.addEventListener('mousemove', (e) => {
+                    const { left, top, width, height } = imageArea.getBoundingClientRect();
+                    const x = e.clientX - left;
+                    const y = e.clientY - top;
+                    
+                    const rotateX = -1 * ((y / height * 10) - 5); // Max 10deg rotation
+                    const rotateY = (x / width * 10) - 5;
+                    
+                    imageReveal.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.03, 1.03, 1.03)`;
+                });
+
+                imageArea.addEventListener('mouseleave', () => {
+                    imageReveal.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

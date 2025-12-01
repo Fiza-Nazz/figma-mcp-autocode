@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Niora Fragrance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap');
+        
+        :root {
+            --text-primary: #e0e0e0;
+            --text-secondary: #888;
+            --background-dark: #000;
+            --border-color: #222;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--background-dark);
+            color: var(--text-primary);
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow: hidden;
+        }
+
+        .contact-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 150px 50px;
+            position: relative;
+            z-index: 2;
+            perspective: 1500px;
+        }
+
+        /* --- 3D Background Effect --- */
+        .background-3d-object {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 50vw;
+            height: 50vw;
+            max-width: 600px;
+            max-height: 600px;
+            z-index: 1;
+            transform-style: preserve-3d;
+            animation: rotate-3d 80s infinite linear;
+        }
+        .wire {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 50%;
+        }
+        .wire:nth-child(1) { transform: rotateY(30deg); }
+        .wire:nth-child(2) { transform: rotateY(60deg); }
+        .wire:nth-child(3) { transform: rotateY(90deg); }
+        .wire:nth-child(4) { transform: rotateX(30deg); }
+        .wire:nth-child(5) { transform: rotateX(60deg); }
+        .wire:nth-child(6) { transform: rotateX(90deg); }
+        @keyframes rotate-3d {
+            from { transform: translate(-50%, -50%) rotateX(0deg) rotateY(0deg); }
+            to { transform: translate(-50%, -50%) rotateX(360deg) rotateY(360deg); }
+        }
+
+        /* --- Content Styling --- */
+        .contact-header { text-align: center; margin-bottom: 60px; }
+        .section-heading { font-family: 'Cinzel', serif; font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1.2; margin: 0; }
+        .section-subheading { font-size: 1.1rem; line-height: 1.8; color: var(--text-secondary); max-width: 60ch; margin: 20px auto 0 auto; }
+        
+        /* --- New 2-Column Grid --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: flex-start;
+            transition: transform 0.2s linear;
+        }
+
+        .contact-details-section {
+             transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .contact-info-item {
+            margin-bottom: 35px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        .contact-info-item i {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-top: 5px;
+            transition: color 0.3s ease;
+        }
+        .contact-info-item:hover i { color: #fff; }
+        .contact-info-item a {
+             color: var(--text-secondary);
+             text-decoration: none;
+             transition: color 0.3s ease;
+        }
+        .contact-info-item a:hover { color: #fff; }
+
+        .info-content h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            margin: 0 0 5px 0;
+            color: var(--text-primary);
+        }
+        .info-content p {
+            margin: 0;
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        /* Map */
+        .map-container {
+            margin-top: 40px;
+            border: 1px solid var(--border-color);
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 300px;
+            display: block;
+            filter: grayscale(1) invert(0.9) brightness(0.8);
+        }
+
+        /* --- Interactive Form --- */
+        .contact-form-section {
+            background: rgba(10,10,10,0.5);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .form-group { position: relative; margin-bottom: 35px; }
+        .form-input { width: 100%; padding: 15px 0; background-color: transparent; border: none; border-bottom: 1px solid var(--border-color); color: var(--text-primary); font-size: 1.1rem; font-family: 'Montserrat', sans-serif; box-sizing: border-box; position: relative; z-index: 2; }
+        .form-input:focus { outline: none; }
+        .form-label { position: absolute; top: 15px; left: 0; color: var(--text-secondary); pointer-events: none; transition: all 0.3s ease; z-index: 1; }
+        .form-input:focus ~ .form-label, .form-input:not(:placeholder-shown) ~ .form-label { top: -15px; font-size: 0.8rem; color: #fff; }
+        .form-underline { position: absolute; bottom: 0; left: 0; height: 2px; width: 100%; background-color: #fff; transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease; }
+        .form-input:focus ~ .form-underline { transform: scaleX(1); }
+        textarea.form-input { min-height: 120px; resize: vertical; }
+        .submit-button { background-color: var(--text-primary); color: var(--background-dark); border: none; padding: 15px 30px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; width: 100%; }
+        .submit-button:hover { background-color: #fff; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(255,255,255,0.2); }
+        
+        /* Success Message */
+        .success-message { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: var(--background-dark); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.5s ease; z-index: 10; }
+        .success-message.is-visible { opacity: 1; pointer-events: all; }
+        .success-heading { font-family: 'Cinzel', serif; font-size: 2rem; }
+        .success-text { color: var(--text-secondary); }
+        
+        /* Responsive */
+        @media (max-width: 900px) {
+            .contact-grid { grid-template-columns: 1fr; }
+            .contact-wrapper { padding: 100px 30px; }
+            .contact-details-section { margin-bottom: 50px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-3d-object" id="background-3d">
+        <div class="wire"></div><div class="wire"></div><div class="wire"></div>
+        <div class="wire"></div><div class="wire"></div><div class="wire"></div>
+    </div>
+
+    <div class="contact-wrapper" id="contact-wrapper">
+        <section class="contact-header">
+            <h1 class="section-heading">Connect with Niora</h1>
+            <p class="section-subheading">We are here to answer your questions and assist you. Reach out, and let's start a conversation.</p>
+        </section>
+
+        <section class="contact-grid">
+            <div class="contact-details-section">
+                <div class="contact-info-item">
+                    <i class="fas fa-envelope"></i>
+                    <div class="info-content">
+                        <h3>Email Us</h3>
+                        <p><a href="mailto:fizanaazz321@gmail.com">fizanaazz321@gmail.com</a></p>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <div class="info-content">
+                        <h3>Call Us</h3>
+                        <p><a href="tel:+923123632197">+92 3123632197</a></p>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div class="info-content">
+                        <h3>Visit Us</h3>
+                        <p>Karachi, Pakistan</p>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d231665.25322971238!2d66.90049755490333!3d24.855075253832694!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33e06651d4bbf%3A0x9cf92f44555a0c23!2sKarachi%2C%20Karachi%20City%2C%20Sindh%2C%20Pakistan!5e0!3m2!1sen!2sus!4v1698269980543!5m2!1sen!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+
+            <div class="contact-form-section">
+                <form class="contact-form" id="contact-form">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" class="form-input" placeholder=" " required>
+                        <label for="name" class="form-label">Your Name</label>
+                        <div class="form-underline"></div>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" class="form-input" placeholder=" " required>
+                        <label for="email" class="form-label">Your Email</label>
+                        <div class="form-underline"></div>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" class="form-input" placeholder=" " required></textarea>
+                        <label for="message" class="form-label">Your Message</label>
+                        <div class="form-underline"></div>
+                    </div>
+                    <button type="submit" class="submit-button">Send Message</button>
+                </form>
+                <div class="success-message" id="success-message">
+                    <h2 class="success-heading">Thank You</h2>
+                    <p class="success-text">Your message has been sent. We will be in touch shortly.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- 3D Parallax on entire grid ---
+            const contactWrapper = document.getElementById('contact-wrapper');
+            const contactGrid = document.querySelector('.contact-grid');
+            if(contactWrapper && contactGrid) {
+                contactWrapper.addEventListener('mousemove', (e) => {
+                    const x = (e.clientX / window.innerWidth) - 0.5;
+                    const y = (e.clientY / window.innerHeight) - 0.5;
+                    contactGrid.style.transform = `rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
+                });
+            }
+
+            // --- Form Submission Logic ---
+            const form = document.getElementById('contact-form');
+            const successMessage = document.getElementById('success-message');
+            if(form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    if(successMessage) {
+                        successMessage.classList.add('is-visible');
+                    }
+                    setTimeout(() => {
+                        form.reset();
+                        document.querySelectorAll('.form-input').forEach(input => input.blur());
+                        successMessage.classList.remove('is-visible');
+                    }, 4000);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

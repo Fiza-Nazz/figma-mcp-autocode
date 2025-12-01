@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niora Fragrance - Main Importer</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+            overflow-y: auto; /* Allow scrolling for combined content */
+        }
+        iframe {
+            border: none;
+            width: 100%;
+            display: block;
+            position: relative;
+        }
+        #header-iframe {
+            height: 85px; /* Fixed header height */
+            position: sticky; /* Make header sticky but part of scroll flow */
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        #home-iframe, #about-iframe, #contact-iframe, #shop-iframe, #footer-iframe {
+            min-height: 100vh; /* Ensure content iframes have enough height to display their content */
+            height: auto; 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- IMPORT header.html -->
+    <iframe id="header-iframe" src="header.html"></iframe>
+
+    <!-- IMPORT home.html -->
+    <iframe id="home-iframe" src="home.html"></iframe>
+
+    <!-- IMPORT about.html -->
+    <iframe id="about-iframe" src="about.html"></iframe>
+
+    <!-- IMPORT contact.html -->
+    <iframe id="contact-iframe" src="contact.html"></iframe>
+
+    <!-- IMPORT shop.html -->
+    <iframe id="shop-iframe" src="shop.html"></iframe>
+
+    <!-- IMPORT footer.html -->
+    <iframe id="footer-iframe" src="footer.html"></iframe>
+
+    <!-- No JavaScript for navigation, as all are now statically imported -->
+
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niora Fragrance - The Collection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap');
+        
+        :root {
+            --text-primary: #e0e0e0;
+            --text-secondary: #888;
+            --background-dark: #000;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--background-dark);
+            color: var(--text-primary);
+            margin: 0;
+            overflow: hidden; /* No scrolling */
+        }
+        
+        /* Main canvas for the entire experience */
+        .shop-canvas {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            perspective: 1500px;
+            background: radial-gradient(circle, #111 0%, #000 80%);
+        }
+
+        /* The container for the image collage */
+        .image-collage {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            transform-style: preserve-3d;
+            transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .product-image-wrapper {
+            position: absolute;
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+            cursor: pointer;
+            border: 1px solid #222;
+        }
+        .product-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        /* Initial positions for the collage */
+        [data-id="1"] { width: 25vw; height: 60vh; top: 20vh; left: 10vw; transform: rotateZ(-5deg); }
+        [data-id="2"] { width: 18vw; height: 50vh; top: 10vh; left: 45vw; transform: rotateZ(3deg); }
+        [data-id="3"] { width: 22vw; height: 55vh; top: 35vh; left: 65vw; transform: rotateZ(-2deg); }
+        [data-id="4"] { width: 15vw; height: 40vh; top: 50vh; left: 35vw; transform: rotateZ(8deg); }
+        /* Add more positions as needed */
+
+        /* Hover effect on collage items */
+        .image-collage:hover .product-image-wrapper:not(:hover) {
+            opacity: 0.3;
+            transform: scale(0.95);
+        }
+        .product-image-wrapper:hover {
+            transform: scale(1.1) translateZ(50px) !important;
+            z-index: 10;
+        }
+
+        /* --- Detail View --- */
+        .product-detail-view {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease;
+        }
+
+        .detail-image-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        .detail-image {
+            position: absolute;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            top: 0; left: 0;
+            transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .detail-text-content {
+            padding: 5vw;
+            opacity: 0;
+            transform: translateX(30px);
+            transition: opacity 1s ease 0.5s, transform 1s ease 0.5s;
+        }
+        .product-name-detail { font-family: 'Cinzel', serif; font-size: clamp(2rem, 5vw, 3.5rem); margin: 0 0 20px 0; }
+        .product-description-detail { font-size: 1rem; line-height: 1.8; color: var(--text-secondary); max-width: 45ch; margin-bottom: 30px; }
+        .product-price-detail { font-size: 1.5rem; font-weight: 600; margin-bottom: 30px; }
+        .detail-button { display: inline-block; padding: 15px 35px; border: 1px solid var(--text-secondary); color: var(--text-primary); text-decoration: none; font-weight: 600; transition: all 0.3s ease; }
+        .detail-button:hover { background-color: #fff; color: #000; border-color: #fff; }
+        
+        .close-btn {
+            position: absolute;
+            top: 40px; right: 50px;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            cursor: pointer;
+            z-index: 12;
+            opacity: 0;
+            transition: opacity 0.5s, transform 0.5s;
+        }
+
+        /* --- Active State from JS --- */
+        .shop-canvas.detail-view-active .image-collage {
+            transform: translateX(-50vw);
+        }
+        .shop-canvas.detail-view-active .product-image-wrapper {
+            opacity: 0 !important;
+            transform: scale(0.8) !important;
+        }
+        .shop-canvas.detail-view-active .product-image-wrapper.is-active {
+            opacity: 1 !important;
+        }
+        .shop-canvas.detail-view-active .product-detail-view {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .shop-canvas.detail-view-active .detail-text-content {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .shop-canvas.detail-view-active .close-btn {
+            opacity: 1;
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="shop-canvas" id="shop-canvas">
+        <div class="image-collage" id="image-collage">
+            <div class="product-image-wrapper" data-id="1" data-name="Enigma" data-price="$200.00" data-description="A sophisticated blend of jasmine, sandalwood, and vanilla. Perfect for an elegant woman who values subtlety.">
+                <img src="assets/image1.png" alt="Enigma Eau de Parfum">
+            </div>
+            <div class="product-image-wrapper" data-id="2" data-name="Infinite Bliss" data-price="$220.00" data-description="A citrusy freshness with notes of bergamot and white tea. An excellent choice for energetic, everyday moments.">
+                <img src="assets/image2.png" alt="Infinite Bliss">
+            </div>
+            <div class="product-image-wrapper" data-id="3" data-name="Mystic Night" data-price="$250.00" data-description="An evening composition with notes of patchouli, incense, and amber. It draws attention and seduces.">
+                <img src="assets/image3.png" alt="Mystic Night Scent">
+            </div>
+            <div class="product-image-wrapper" data-id="4" data-name="Solar Flare" data-price="$210.00" data-description="A bright and vibrant scent with notes of citrus and ginger, perfect for a sunny day.">
+                <img src="assets/image4.png" alt="Solar Flare">
+            </div>
+            <!-- Add all 8 products here -->
+        </div>
+
+        <div class="product-detail-view" id="product-detail-view">
+            <div class="detail-text-content">
+                <h2 id="detail-name" class="product-name-detail"></h2>
+                <p id="detail-description" class="product-description-detail"></p>
+                <p id="detail-price" class="product-price-detail"></p>
+                <a href="#" id="detail-button" class="detail-button">Add to Cart</a>
+            </div>
+            <div class="detail-image-container" id="detail-image-container">
+                <!-- Image will be injected here by JS -->
+            </div>
+        </div>
+
+        <div class="close-btn" id="close-btn">&times;</div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const canvas = document.getElementById('shop-canvas');
+            const collageImages = document.querySelectorAll('.product-image-wrapper');
+            const detailView = document.getElementById('product-detail-view');
+            const detailImageContainer = document.getElementById('detail-image-container');
+            const closeBtn = document.getElementById('close-btn');
+
+            let activeImage = null;
+
+            collageImages.forEach(wrapper => {
+                wrapper.addEventListener('click', () => {
+                    const product = wrapper.dataset;
+                    
+                    // Clone the image for the detail view
+                    if (activeImage) activeImage.remove();
+                    activeImage = wrapper.querySelector('img').cloneNode();
+                    activeImage.classList.add('detail-image');
+                    detailImageContainer.innerHTML = '';
+                    detailImageContainer.appendChild(activeImage);
+
+                    // Populate text content
+                    document.getElementById('detail-name').textContent = product.name;
+                    document.getElementById('detail-description').textContent = product.description;
+                    document.getElementById('detail-price').textContent = product.price;
+
+                    // Set active states
+                    wrapper.classList.add('is-active');
+                    canvas.classList.add('detail-view-active');
+                });
+            });
+
+            closeBtn.addEventListener('click', () => {
+                canvas.classList.remove('detail-view-active');
+                document.querySelector('.product-image-wrapper.is-active')?.classList.remove('is-active');
+            });
+        });
+    </script>
+</body>
+</html>

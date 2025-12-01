@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Niora Story</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap');
+        
+        :root {
+            --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+            --text-primary: #e0e0e0;
+            --text-secondary: #999;
+            --background-dark: #000;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--background-dark);
+            color: var(--text-primary);
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-y: auto;
+        }
+
+        .content-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 150px 50px;
+        }
+
+        .story-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 80px;
+            margin-bottom: 150px;
+        }
+
+        .text-content {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s var(--ease-out-quint), transform 1.2s var(--ease-out-quint);
+        }
+        .story-section.is-visible .text-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .section-heading {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+        .section-text {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: var(--text-secondary);
+            max-width: 50ch;
+        }
+
+        /* --- EXTREME IMAGE TRANSITIONS & EFFECTS --- */
+        .image-container {
+            perspective: 1000px;
+        }
+        .image-reveal {
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s var(--ease-out-quint);
+        }
+        .image-reveal img {
+            max-width: 100%;
+            display: block;
+            border: 1px solid #222;
+            /* Initial clipped state */
+            clip-path: polygon(0 0, 0 0, 0 100%, 0% 100%);
+            transition: clip-path 1.2s var(--ease-out-quint);
+        }
+
+        /* Reveal animation on scroll */
+        .story-section.is-visible .image-reveal img {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        }
+
+        /* Layout for alternating sections */
+        .story-section:nth-child(even) .image-container {
+            order: -1;
+        }
+        .story-section:nth-child(even) .image-reveal img {
+             /* Animate from the other side */
+            clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
+        }
+        .story-section.is-visible:nth-child(even) .image-reveal img {
+             clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        }
+
+        /* Final CTA */
+        .final-cta {
+            text-align: center;
+            padding: 100px 0;
+        }
+        .explore-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 35px;
+            border: 1px solid #888;
+            color: #ccc;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .explore-link:hover {
+            background-color: #fff;
+            color: #000;
+            border-color: #fff;
+        }
+        
+        @media (max-width: 900px) {
+            .story-section {
+                grid-template-columns: 1fr;
+            }
+             .story-section:nth-child(even) .image-container {
+                order: 1; /* Reset order for mobile */
+            }
+            .content-wrapper {
+                padding: 100px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="content-wrapper">
+
+        <section class="story-section">
+            <div class="text-content">
+                <h1 class="section-heading">The Genesis of Scent</h1>
+                <p class="section-text">Every fragrance begins not with a formula, but with a feeling. A fleeting memory, a distant place, a forgotten dream. We are archivists of emotion, translating the intangible into an olfactory masterpiece.</p>
+            </div>
+            <div class="image-container">
+                <div class="image-reveal">
+                    <img src="assets/image7.png" alt="Artistic representation of a fragrance's ingredients">
+                </div>
+            </div>
+        </section>
+
+        <section class="story-section">
+            <div class="text-content">
+                <h1 class="section-heading">The Soul of the Craft</h1>
+                <p class="section-text">We honor the tradition of 'slow perfumery'. Our ingredients are sourced from the world's most sacred corners, and each composition is allowed to mature, to breathe, to find its soul. This is not production; it is an act of creation.</p>
+            </div>
+            <div class="image-container">
+                <div class="image-reveal">
+                    <img src="assets/image8.png" alt="A perfumer's hands crafting a scent">
+                </div>
+            </div>
+        </section>
+
+        <section class="final-cta">
+            <h1 class="section-heading">Discover Your Narrative</h1>
+            <a href="shop.html" class="explore-link">Explore the Collection</a>
+        </section>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Intersection Observer for scroll animations ---
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, {
+                threshold: 0.3 // Trigger when 30% of the element is visible
+            });
+
+            document.querySelectorAll('.story-section').forEach(section => {
+                observer.observe(section);
+            });
+
+            // --- 3D Hover Effect for images ---
+            const imageContainers = document.querySelectorAll('.image-container');
+            imageContainers.forEach(container => {
+                const imageReveal = container.querySelector('.image-reveal');
+                container.addEventListener('mousemove', (e) => {
+                    const { left, top, width, height } = container.getBoundingClientRect();
+                    const x = e.clientX - left;
+                    const y = e.clientY - top;
+                    
+                    const rotateX = -1 * ((y / height * 15) - 7.5);
+                    const rotateY = (x / width * 15) - 7.5;
+                    
+                    imageReveal.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
+                });
+
+                container.addEventListener('mouseleave', () => {
+                    imageReveal.style.transform = 'rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
